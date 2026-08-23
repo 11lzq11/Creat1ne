@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+WORKSPACE_DIR=$(CDPATH= cd -- "$PROJECT_DIR/../.." && pwd)
+FLUTTER="$WORKSPACE_DIR/toolchains/flutter-project/bin/flutter"
+
+export HOME="$WORKSPACE_DIR"
+export PUB_CACHE="$WORKSPACE_DIR/.pub-cache"
+
+exec "$FLUTTER" "$@"
